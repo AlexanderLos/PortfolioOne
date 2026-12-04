@@ -78,10 +78,10 @@ export const posts: Post[] = [
           },
           {
             src: "/blog/still-going-palma-labs.webp",
-            alt: "Standing in front of a Palma Labs banner at the Grok Bot kickoff in Miami",
+            alt: "Standing in front of a Palma Labs banner at their workshop",
             width: 1094,
             height: 952,
-            caption: "Grok Bot kickoff in Miami",
+            caption: "Visiting Palma Labs workshop",
           },
         ],
       },
