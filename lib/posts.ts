@@ -107,7 +107,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "I also built [Alert Preview](https://alert-preview.vercel.app) as a take home project. You pick a location, a price, and a timeout, and it shows how often an alert on Texas electricity prices would have gone off on past data. I built it in TypeScript with Claude Code, one pull request at a time, and nothing deploys unless CI passes.",
+        text: "I also built [Alert Preview](https://alert-preview.vercel.app) ([GitHub link](https://github.com/AlexanderLos/alert-preview)) as a take home project. You pick a location, a price, and a timeout, and it shows how often an alert on Texas electricity prices would have gone off on past data. I built it in TypeScript with Claude Code, one pull request at a time, and nothing deploys unless CI passes.",
       },
       {
         type: "image",
