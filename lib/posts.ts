@@ -141,7 +141,6 @@ export const posts: Post[] = [
         alt: "Boot.dev profile showing 561 lessons solved, top 11.8% on the leaderboard, and an activity chart",
         width: 1720,
         height: 426,
-        caption: "Boot.dev since August",
       },
       {
         type: "image",
@@ -178,7 +177,6 @@ export const posts: Post[] = [
         alt: "A group selfie with friends on the New York subway",
         width: 1206,
         height: 880,
-        caption: "New friends in New York",
       },
       { type: "h2", text: "Messing around with AI media" },
       {
