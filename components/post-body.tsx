@@ -93,6 +93,13 @@ export function PostBody({ blocks }: { blocks: PostBlock[] }) {
               </blockquote>
             );
           case "image":
+            if (block.small) {
+              return (
+                <div key={i} className="mx-auto max-w-60 py-2">
+                  <Figure image={block} sizes="15rem" />
+                </div>
+              );
+            }
             return (
               <div key={i} className={block.wide ? "py-2 lg:-mx-24" : "py-2"}>
                 <Figure

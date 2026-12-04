@@ -23,8 +23,11 @@ export type PostBlock =
   | { type: "ul"; items: string[] }
   | { type: "quote"; text: string }
   | { type: "code"; lang?: string; code: string }
-  /** `wide` lets the media run past the text column on large screens. */
-  | ({ type: "image"; wide?: boolean } & PostImage)
+  /**
+   * `wide` lets the media run past the text column on large screens.
+   * `small` keeps tall images, like book covers, from filling the column.
+   */
+  | ({ type: "image"; wide?: boolean; small?: boolean } & PostImage)
   | ({ type: "video"; wide?: boolean } & PostVideo)
   | { type: "gallery"; images: PostImage[] };
 
@@ -64,7 +67,7 @@ export const posts: Post[] = [
       { type: "h2", text: "What I've been doing" },
       {
         type: "p",
-        text: "Early on I demoed Oakrift, my media intelligence startup, in person like crazy and went to a bunch of networking events. At Claude Code Build Day I presented [Water Neighbor](https://github.com/AlexanderLos/WaterNeighbor), which I built with Cesar Melendez for people dealing with the water crisis in Puerto Rico. After that I went to the Grok Bot kickoff in Miami, and the networking hasn't stopped since.",
+        text: "Early on I demoed Oakrift, my media intelligence side project, in person like crazy and went to a bunch of networking events. At Claude Code Build Day I presented [Water Neighbor](https://github.com/AlexanderLos/WaterNeighbor), which I built with Cesar Melendez for people dealing with the water crisis in Puerto Rico. I also visited a Palma Labs workshop and went to the Grok Bot kickoff in Miami, and the networking hasn't stopped since. In the big group photo, I'm somewhere in the green circle.",
       },
       {
         type: "gallery",
@@ -74,14 +77,12 @@ export const posts: Post[] = [
             alt: "Presenting Water Neighbor at a podium with the app on the big screen",
             width: 1206,
             height: 1050,
-            caption: "Presenting Water Neighbor",
           },
           {
             src: "/blog/still-going-palma-labs.webp",
             alt: "Standing in front of a Palma Labs banner at their workshop",
             width: 1094,
             height: 952,
-            caption: "Visiting Palma Labs workshop",
           },
         ],
       },
@@ -92,7 +93,6 @@ export const posts: Post[] = [
         alt: "A packed room posing for a group selfie at the Grok Bot kickoff in Miami",
         width: 1206,
         height: 886,
-        caption: "Full house at the Grok Bot kickoff, I'm in the green circle",
       },
       {
         type: "p",
@@ -104,7 +104,6 @@ export const posts: Post[] = [
         alt: "Job monitor alerts on Telegram marking one role a strong fit and another a possible fit",
         width: 760,
         height: 534,
-        caption: "My job monitor",
       },
       {
         type: "p",
@@ -117,7 +116,6 @@ export const posts: Post[] = [
         alt: "Alert Preview showing notification counts above a chart of Texas electricity prices",
         width: 1726,
         height: 667,
-        caption: "Alert Preview",
       },
       {
         type: "p",
@@ -125,10 +123,11 @@ export const posts: Post[] = [
       },
       {
         type: "image",
-        src: "/blog/still-going-audiobook.webp",
-        alt: "Designing Data-Intensive Applications in an audiobook app",
-        width: 1060,
-        height: 238,
+        small: true,
+        src: "/blog/still-going-ddia-cover.webp",
+        alt: "Cover of Designing Data-Intensive Applications, second edition",
+        width: 762,
+        height: 1018,
       },
       {
         type: "p",
@@ -191,7 +190,6 @@ export const posts: Post[] = [
         label: "Animated promo ad for Oakrift",
         width: 1920,
         height: 1080,
-        caption: "Oakrift promo, rough draft",
       },
       {
         type: "p",
