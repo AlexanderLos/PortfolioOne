@@ -48,7 +48,7 @@ export const posts: Post[] = [
     slug: "still-going",
     title: "Still going.",
     summary:
-      "Over 1,000 applications, a trip to New York, and a job driving for UPS. Here's what I've been up to since I left my last role.",
+      "Over 1,000 applications, a trip to New York, and a lot of learning. Here's what I've been up to since I left my last role.",
     date: "2026-12-04",
     tags: ["Career status"],
     body: [
@@ -62,7 +62,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "So I took one. I'm working as a UPS driver for the holidays until I land my next role. It's a long way from writing software, but it's work, and I'm still applying and learning the whole time.",
+        text: "Until I land one, I'm looking into side gigs, and I'm still applying and learning the whole time.",
       },
       { type: "h2", text: "What I've been doing" },
       {
@@ -107,7 +107,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "I also built [Alert Preview](https://alert-preview.vercel.app) ([GitHub link](https://github.com/AlexanderLos/alert-preview)) as a take home project. You pick a location, a price, and a timeout, and it shows how often an alert on Texas electricity prices would have gone off on past data. I built it in TypeScript with Claude Code, one pull request at a time, and nothing deploys unless CI passes.",
+        text: "I also built [Alert Preview](https://alert-preview.vercel.app) ([code](https://github.com/AlexanderLos/alert-preview)) as a take home project. You pick a location, a price, and a timeout, and it shows how often an alert on Texas electricity prices would have gone off on past data. I built it in TypeScript with Claude Code, one pull request at a time, and nothing deploys unless CI passes.",
       },
       {
         type: "image",
@@ -209,7 +209,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "I'm also pausing Oakrift until I land my next role. It's a side project, and it's a lot easier to give it the right focus once my main priority is in place.",
+        text: "I'm also pausing Oakrift until I land my next role. It's a lot easier to give it the right focus once my main priority is in place.",
       },
       {
         type: "p",
