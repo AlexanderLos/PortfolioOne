@@ -1,9 +1,48 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { PostBlock, PostImage } from "@/lib/posts";
+
+/** Turns `[label](https://...)` inside paragraph text into links. */
+function withLinks(text: string): ReactNode[] {
+  return text.split(/(\[[^\]]+\]\(https?:[^)\s]+\))/).map((part, i) => {
+    const match = part.match(/^\[([^\]]+)\]\((.+)\)$/);
+    if (!match) return part;
+    return (
+      <a
+        key={i}
+        href={match[2]}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-fg underline decoration-accent/50 decoration-1 underline-offset-4 transition-colors hover:decoration-accent-bright"
+      >
+        {match[1]}
+      </a>
+    );
+  });
+}
+
+function Frame({
+  caption,
+  children,
+}: {
+  caption?: string;
+  children: ReactNode;
+}) {
+  return (
+    <figure className="overflow-hidden rounded-xl border border-border bg-raised">
+      {children}
+      {caption && (
+        <figcaption className="border-t border-border px-4 py-2.5 font-sans text-[0.625rem] uppercase tracking-[0.18em] text-subtle">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 function Figure({ image, sizes }: { image: PostImage; sizes: string }) {
   return (
-    <figure className="overflow-hidden rounded-xl border border-border bg-raised">
+    <Frame caption={image.caption}>
       <Image
         src={image.src}
         alt={image.alt}
@@ -13,12 +52,7 @@ function Figure({ image, sizes }: { image: PostImage; sizes: string }) {
         quality={90}
         className="block h-auto w-full"
       />
-      {image.caption && (
-        <figcaption className="border-t border-border px-4 py-2.5 font-sans text-[0.625rem] uppercase tracking-[0.18em] text-subtle">
-          {image.caption}
-        </figcaption>
-      )}
-    </figure>
+    </Frame>
   );
 }
 
@@ -60,11 +94,34 @@ export function PostBody({ blocks }: { blocks: PostBlock[] }) {
             );
           case "image":
             return (
-              <div key={i} className="py-2">
+              <div key={i} className={block.wide ? "py-2 lg:-mx-24" : "py-2"}>
                 <Figure
                   image={block}
-                  sizes="(min-width: 768px) 42rem, calc(100vw - 2.5rem)"
+                  sizes={
+                    block.wide
+                      ? "(min-width: 1024px) 54rem, (min-width: 768px) 42rem, calc(100vw - 2.5rem)"
+                      : "(min-width: 768px) 42rem, calc(100vw - 2.5rem)"
+                  }
                 />
+              </div>
+            );
+          case "video":
+            return (
+              <div key={i} className={block.wide ? "py-2 lg:-mx-24" : "py-2"}>
+                <Frame caption={block.caption}>
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={block.poster}
+                    width={block.width}
+                    height={block.height}
+                    aria-label={block.label}
+                    className="block h-auto w-full"
+                  >
+                    <source src={block.src} type="video/mp4" />
+                  </video>
+                </Frame>
               </div>
             );
           case "gallery":
@@ -89,7 +146,7 @@ export function PostBody({ blocks }: { blocks: PostBlock[] }) {
               </pre>
             );
           default:
-            return <p key={i}>{block.text}</p>;
+            return <p key={i}>{withLinks(block.text)}</p>;
         }
       })}
     </div>
